@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lungisani Vilakazi - PLN Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --gradient-accent: linear-gradient(135deg, #e74c3c, #3498db);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Glass background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg,
+                    rgba(44, 62, 80, 0.8),
+                    rgba(52, 152, 219, 0.8));
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 50% 50% / 0 0 30px 30px;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 60%);
+            transform: rotate(30deg);
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: white;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .tag:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) rotate(5deg);
+        }
+
+        .social-link:hover::before {
+            opacity: 1;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        section:hover::before {
+            width: 8px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            font-size: 2.2rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 15px;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 25px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .platform {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .connection {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .connection:hover {
+            background: rgba(52, 152, 219, 0.05);
+            transform: translateX(5px);
+        }
+
+        .connection-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .connection-info {
+            flex: 1;
+        }
+
+        .connection-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .connection-title {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .pln-map {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+            border-radius: 15px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .center-node {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            z-index: 10;
+            box-shadow: 0 0 0 15px rgba(231, 76, 60, 0.2);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .node {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .line {
+            position: absolute;
+            height: 3px;
+            background: var(--secondary);
+            transform-origin: 0 0;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .content-sample {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .content-sample:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-sample h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            color: white;
+            font-size: 1rem;
+            background: linear-gradient(135deg,
+                    rgba(52, 152, 219, 0.8),
+                    rgba(44, 62, 80, 0.8));
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg,
+                    rgba(231, 76, 60, 0.8),
+                    rgba(52, 152, 219, 0.8));
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+            transition: var(--transition);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            top: 15px;
+            right: -13px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 20px;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .parliament-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .initiative-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .initiative-card {
+            background: rgba(236, 240, 241, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .initiative-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .initiative-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        /* New styles for platform-specific sections */
+        .platform-detail {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .platform-detail h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .platform-detail-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .engagement-example {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .algorithm-explanation {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .algorithm-explanation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,100 M100,0 L0,100' stroke='rgba(52,152,219,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .algorithm-step {
+            display: flex;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            background: var(--gradient);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* New styles for social activism section */
+        .social-activism {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(236, 240, 241, 0.8));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-activism::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,100 M100,0 L0,100' stroke='rgba(52,152,219,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .activism-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .activism-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .platform-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .platform-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .platform-card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .platform-card-content {
+            flex-grow: 1;
+        }
+
+        .platform-card-list {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+
+        .platform-card-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .platform-card-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 25px;
+            }
+
+            .avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 18px;
+            }
+
+            .left,
+            .right {
+                left: 0;
+                text-align: left;
+            }
+
+            .initiative-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-stats {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation for section entrance */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Particle background for header */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <header>
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="profile-header">
+                <div class="avatar">LV</div>
+                <h1>Lungisani Vilakazi</h1>
+                <p class="tagline">Tech Enthusiast | Education Innovator | Creative Designer | Legal Scholar</p>
+                <div class="tags">
+                    <span class="tag">ICT Integration</span>
+                    <span class="tag">STEAM Education</span>
+                    <span class="tag">Digital Learning</span>
+                    <span class="tag">Legal Studies</span>
+                    <span class="tag">Curriculum Development</span>
+                    <span class="tag">Student Governance</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/lungisani-leon-vilakazi-556a58276/" class="social-link"
+                        target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://x.com/VilakaziLe64475" class="social-link" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/vilakazilungisani/" class="social-link" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="about" class="fade-in">
+            <h2>About My PLN</h2>
+            <p>A Professional Learning Network (PLN) is a deliberately formed network of people and resources aimed at
+                guiding independent learning and professional development. In the ICT field, a PLN is essential for
+                staying updated with rapidly evolving technologies, methodologies, and industry trends.</p>
+
+            <p>My PLN helps me connect with other professionals, share resources, collaborate on projects, and stay
+                informed about the latest developments in educational technology and ICT. It serves as a personal
+                learning environment where I can both consume and contribute knowledge.</p>
+
+            <h3>Benefits of My PLN</h3>
+            <ul>
+                <li>Access to diverse perspectives and expertise</li>
+                <li>Opportunities for collaboration and knowledge sharing</li>
+                <li>Professional development beyond formal education</li>
+                <li>Stay updated with industry trends and innovations</li>
+                <li>Enhanced digital literacy and networking skills</li>
+            </ul>
+        </section>
+        <!-- New Social Media Activism Section -->
+        <section id="social-activism" class="fade-in">
+            <div class="social-activism">
+                <div class="activism-header">
+                    <div class="activism-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h2>Social Media for Teacher Activism & Professional Development</h2>
+                    <p>As a teacher in the digital age, building a Professional Learning Network (PLN) has become
+                        essential for continuous growth, professional engagement, and teacher activism. I actively use
+                        these platforms for personal development, advancing professionalism, teacher activism, and
+                        engagement with key educational matters.</p>
+                </div>
+
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <h3 class="platform-card-title">LinkedIn</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>LinkedIn has been an invaluable tool for networking with educators, policy experts, and
+                                academic professionals.</p>
+                            <ul class="platform-card-list">
+                                <li>Showcasing my professional profile and accomplishments</li>
+                                <li>Connecting with colleagues globally in education and technology</li>
+                                <li>Participating in discussions about curriculum changes and teacher professionalism
+                                </li>
+                                <li>Staying updated on international trends in education</li>
+                                <li>Understanding teacher ethics as regulated by SACE</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fab fa-twitter"></i>
+                            </div>
+                            <h3 class="platform-card-title">Twitter (X)</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>On Twitter, I engage in real-time conversations with educators, unions, and policymakers.
+                            </p>
+                            <ul class="platform-card-list">
+                                <li>Effective platform for teacher activism and awareness</li>
+                                <li>Supporting SADTU campaigns and initiatives</li>
+                                <li>Engaging in policy debates around education</li>
+                                <li>Using hashtags to amplify teachers' collective voice</li>
+                                <li>Discussing implications of the BELA Bill and working conditions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h3 class="platform-card-title">Scoop.it</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>With Scoop.it, I curate and share educational resources, research articles, and policy
+                                updates.</p>
+                            <ul class="platform-card-list">
+                                <li>Compiling relevant content on the BELA Bill and technology integration</li>
+                                <li>Building my PLN while empowering other teachers with information</li>
+                                <li>Contributing to collective teacher development</li>
+                                <li>Sharing reliable information and resources</li>
+                                <li>Creating curated collections on specific education topics</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <h3 class="platform-card-title">Instagram</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>Instagram allows me to share visual stories about my teaching practice and professional
+                                journey.</p>
+                            <ul class="platform-card-list">
+                                <li>Documenting innovative classroom practices</li>
+                                <li>Connecting with a younger generation of educators</li>
+                                <li>Sharing visual content from educational events</li>
+                                <li>Highlighting student achievements and projects</li>
+                                <li>Promoting educational resources visually</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <h3 class="platform-card-title">Telegram</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>Telegram groups provide spaces for more private and focused discussions with educator
+                                communities.</p>
+                            <ul class="platform-card-list">
+                                <li>Participating in dedicated groups for South African teachers</li>
+                                <li>Sharing resources and immediate concerns</li>
+                                <li>Organizing around educational activism</li>
+                                <li>Quick dissemination of important updates</li>
+                                <li>Secure communication with fellow activists</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-card-header">
+                            <div class="platform-card-icon">
+                                <i class="fas fa-hashtag"></i>
+                            </div>
+                            <h3 class="platform-card-title">Hashtag Activism</h3>
+                        </div>
+                        <div class="platform-card-content">
+                            <p>Strategic use of hashtags amplifies educational causes and connects with broader
+                                movements.</p>
+                            <ul class="platform-card-list">
+                                <li>#BELABill for discussions around the Basic Education Laws Amendment</li>
+                                <li>#SADTU for teacher union activities and campaigns</li>
+                                <li>#SACE for professional ethics and standards</li>
+                                <li>#TeacherActivism for broader educator movements</li>
+                                <li>#EdTech for technology integration discussions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Education Connections</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">120+</div>
+                        <div class="stat-label">Policy Discussions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Activism Campaigns</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Resources Shared</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="platforms" class="fade-in">
+            <h2>Platform Selection</h2>
+            <p>I've selected the following digital platforms to build my professional presence and connect with the ICT
+                community: <b> Click on "View profile"</b> to view my profiles</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="platform">
+                        <div class="platform-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <h3>LinkedIn</h3>
+                    </div>
+                    <p>For professional networking, sharing accomplishments, and connecting with industry leaders.</p>
+                    <a href="https://www.linkedin.com/in/lungisani-leon-vilakazi-556a58276/" class="btn"
+                        target="_blank">View Profile</a>
+                </div>
+
+                <div class="card">
+                    <div class="platform">
+                        <div class="platform-icon"><i class="fab fa-twitter"></i></div>
+                        <h3>Twitter</h3>
+                    </div>
+                    <p>For engaging in real-time conversations, following trends, and connecting with thought leaders.
+                    </p>
+                    <a href="https://x.com/VilakaziLe64475" class="btn" target="_blank">View Profile</a>
+                </div>
+
+                <div class="card">
+                    <div class="platform">
+                        <div class="platform-icon"><i class="fab fa-instagram"></i></div>
+                        <h3>Instagram</h3>
+                    </div>
+                    <p>For sharing visual content about my projects, interests, and professional journey.</p>
+                    <a href="https://www.instagram.com/vilakazilungisani/" class="btn" target="_blank">View Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="requested-platforms" class="fade-in">
+            <h2>Specialized Platform Engagement</h2>
+            <p>I've strategically engaged with these specialized platforms to expand my ICT knowledge and connect with
+                specific professional communities:</p>
+
+            <div class="platform-detail">
+                <h4><i class="fab fa-facebook platform-detail-icon"></i> Facebook for SACE Teachers</h4>
+                <p>I've joined the <strong>"SACE Teachers - South Australia"</strong> Facebook group to connect with
+                    experienced educators and participate in curriculum-specific discussions. This platform allows me
+                    to:</p>
+                <ul>
+                    <li>Access resources aligned with SACE curriculum requirements</li>
+                    <li>Participate in discussions about assessment strategies</li>
+                    <li>Share innovative teaching approaches for ICT subjects</li>
+                    <li>Collaborate on developing teaching materials</li>
+                </ul>
+                <div class="engagement-example">
+                    <strong>Example Engagement:</strong> I recently asked for advice on structuring the Stage 2 ICT
+                    project and received valuable feedback from experienced teachers who shared their assessment rubrics
+                    and project ideas.
+                </div>
+            </div>
+
+            <div class="platform-detail">
+                <h4><i class="fab fa-telegram platform-detail-icon"></i> Telegram for Pre-Service Teachers</h4>
+                <p>I'm an active member of the <strong>"EdTech Pre-Service"</strong> Telegram channel where I connect
+                    with fellow education students. This platform helps me to:</p>
+                <ul>
+                    <li>Share resources and teaching ideas with peers</li>
+                    <li>Discuss challenges and solutions in classroom technology integration</li>
+                    <li>Get feedback on lesson plans and teaching strategies</li>
+                    <li>Stay updated on teaching opportunities and professional development events</li>
+                </ul>
+                <div class="engagement-example">
+                    <strong>Example Engagement:</strong> I recently shared a tutorial on using GitHub Classroom for
+                    student projects and received questions from peers which led to a productive discussion about
+                    version control in education.
+                </div>
+            </div>
+
+            <div class="platform-detail">
+                <h4><i class="fab fa-tiktok platform-detail-icon"></i> TikTok for Teaching Strategies</h4>
+                <p>I follow creators like <strong>@techwithtia</strong> and <strong>@heymisswhite</strong> on TikTok to
+                    discover innovative, bite-sized teaching strategies. This platform allows me to:</p>
+                <ul>
+                    <li>Learn quick classroom management techniques</li>
+                    <li>Discover engaging lesson hooks and activities</li>
+                    <li>Stay current with trends in student engagement</li>
+                    <li>Adapt popular content formats for educational purposes</li>
+                </ul>
+                <div class="engagement-example">
+                    <strong>Example Engagement:</strong> After watching a TikTok on using Kahoot! for formative
+                    assessment, I implemented a similar strategy in my teaching practice and shared my results in the
+                    comments, starting a conversation about data-driven instruction.
+                </div>
+            </div>
+
+            <div class="platform-detail">
+                <h4><i class="fas fa-tags platform-detail-icon"></i> Scoop.it for ICT Tools</h4>
+                <p>I maintain a curated <strong>Scoop.it topic page</strong> on "Next Generation ICT Tools for
+                    Education" where I collect and share valuable resources. This platform helps me to:</p>
+                <ul>
+                    <li>Discover and evaluate new educational technology tools</li>
+                    <li>Share tool reviews with the education community</li>
+                    <li>Organize digital resources by category and purpose</li>
+                    <li>Connect with other educators who curate similar content</li>
+                </ul>
+                <div class="engagement-example">
+                    <strong>Example Engagement:</strong> I recently scooped an article about AI-powered assessment tools
+                    and added my commentary on its classroom applications, which led to several educators sharing their
+                    experiences with similar tools.
+                </div>
+            </div>
+
+            <div class="platform-detail">
+                <h4><i class="fab fa-linkedin platform-detail-icon"></i> LinkedIn Algorithm Strategy</h4>
+                <p>I've developed a strategic approach to engaging with LinkedIn's algorithm to maximize my professional
+                    visibility and connections. My approach includes:</p>
+                <ul>
+                    <li>Posting regularly about ICT education trends and insights</li>
+                    <li>Engaging meaningfully with content from industry leaders</li>
+                    <li>Using relevant hashtags to increase content discoverability</li>
+                    <li>Sharing multimedia content to increase engagement rates</li>
+                </ul>
+                <div class="engagement-example">
+                    <strong>Example Engagement:</strong> I commented on a post by an educational technology director
+                    about AI in classrooms, sharing my perspective on ethical considerations. My comment received
+                    significant engagement and led to new connection requests from professionals in the field.
+                </div>
+            </div>
+        </section>
+
+        <section id="linkedin-algorithm" class="fade-in">
+            <h2>Understanding the LinkedIn Algorithm</h2>
+            <p>To effectively grow my professional network and share knowledge on LinkedIn, I've developed an
+                understanding of how the platform's algorithm works:</p>
+
+            <div class="algorithm-explanation">
+                <h3>How the LinkedIn Algorithm Works</h3>
+
+                <div class="algorithm-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Content Screening</strong>: Every post is initially shown to a small segment of your
+                        network. The algorithm evaluates engagement metrics (likes, comments, shares) to determine if it
+                        should be shown to more people.
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Relevance Scoring</strong>: Content is evaluated based on relevance to viewers'
+                        interests and professions. Using appropriate hashtags and mentioning relevant people/companies
+                        increases visibility.
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Connection Prioritization</strong>: Content from close connections (people you
+                        frequently interact with) is prioritized in feeds. Regular engagement with others' content
+                        improves your own visibility.
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Dwell Time Consideration</strong>: The algorithm values content that keeps users on the
+                        platform. Posts with compelling openings and valuable content that encourages reading time
+                        perform better.
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Comment Quality</strong>: Meaningful comments (more than 5 words) are weighted more
+                        heavily than simple reactions. sparking genuine discussion boosts content distribution.
+                    </div>
+                </div>
+            </div>
+
+            <h3>My LinkedIn Algorithm Strategy</h3>
+            <p>Based on this understanding, I've developed these strategies to maximize my impact on LinkedIn:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <h3>Consistent Posting</h3>
+                    <p>I share valuable content at least twice weekly, focusing on insights from my ICT studies and
+                        teaching experiences.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Strategic Engagement</h3>
+                    <p>I dedicate time daily to meaningfully comment on posts from thought leaders in education
+                        technology.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Hashtag Optimization</h3>
+                    <p>I use a mix of popular and niche hashtags like #EdTech, #ICTeducation, and #DigitalLearning to
+                        reach relevant audiences.</p>
+                </div>
+            </div>
+
+            <p>This strategic approach has helped me grow my LinkedIn network with relevant professionals and increase
+                the visibility of my content within the education technology community.</p>
+        </section>
+
+        <section id="profile" class="fade-in">
+            <h2>Professional Profile</h2>
+            <p>As a passionate advocate for the intersection of technology and education, I bring a unique blend of
+                expertise in ICT integration, STEAM education, and digital learning solutions.</p>
+
+            <h3>Education</h3>
+            <ul>
+                <li>Bachelor of Education (FET and Senior Phase) - University of Johannesburg</li>
+                <li>Specialization: STEAM Education (ICT, Natural Science, and Geography)</li>
+                <li>Bachelor of Laws (Part-time) - University of South Africa (UNISA)</li>
+            </ul>
+
+            <h3>Leadership & Achievements</h3>
+            <p>Convenor of SADTUSC, leading initiatives that promote student engagement, technological advancement, and
+                academic excellence.</p>
+
+            <div class="tags">
+                <span class="achievement-badge">SACE Policy Development</span>
+                <span class="achievement-badge">FMS Methodology Practicum Tutor</span>
+                <span class="achievement-badge">Teaching Studies Tutor</span>
+                <span class="achievement-badge">University of Johannesburg</span>
+                <span class="achievement-badge">Student Parliament Member</span>
+            </div>
+
+            <h3>Skills</h3>
+            <div class="tags">
+                <span class="tag">ICT Integration</span>
+                <span class="tag">Curriculum Development</span>
+                <span class="tag">Digital Literacy</span>
+                <span class="tag">Educational Technology</span>
+                <span class="tag">STEAM Education</span>
+                <span class="tag">Legal Research</span>
+                <span class="tag">Project Management</span>
+                <span class="tag">Teacher Training</span>
+                <span class="tag">Policy Development</span>
+                <span class="tag">Student Advocacy</span>
+                <span class="tag">Conflict Resolution</span>
+            </div>
+        </section>
+
+        <section id="experience" class="fade-in">
+            <h2>Professional Experience</h2>
+            <p>My journey in education and technology has been marked by significant contributions to teacher
+                development, educational policy, and student governance.</p>
+
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>SACE Policy Development</h3>
+                        <p>Contributed to the development of the South African Council for Educators (SACE) policy for
+                            preservice teachers, helping shape the future of teacher education in South Africa.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>University Tutor</h3>
+                        <p>Currently serving as a tutor for FMS Methodology Practicum and Teaching Studies at the
+                            University of Johannesburg, guiding the next generation of educators.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Student Parliament Member</h3>
+                        <p>Elected member of the University of Johannesburg Student Parliament, where we discuss student
+                            issues and develop solutions to improve student life and academic experience.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Convenor of SADTUSC</h3>
+                        <p>Leading student engagement initiatives and promoting technological advancement in education.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Microsoft Innovative Educator</h3>
+                        <p>Certified Microsoft Innovative Educator, recognized for expertise in integrating technology
+                            into teaching practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="parliament" class="fade-in">
+            <h2>Student Parliament Involvement</h2>
+            <div class="parliament-icon">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <p>As an elected member of the University of Johannesburg Student Parliament, I actively participate in
+                discussions about student issues and work collaboratively to develop effective solutions. This role has
+                allowed me to:</p>
+
+            <div class="initiative-grid">
+                <div class="initiative-card">
+                    <div class="initiative-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Student Advocacy</h4>
+                    <p>Represent student interests and concerns to university administration</p>
+                </div>
+
+                <div class="initiative-card">
+                    <div class="initiative-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Policy Development</h4>
+                    <p>Contribute to policies that enhance student experience and academic success</p>
+                </div>
+
+                <div class="initiative-card">
+                    <div class="initiative-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Conflict Resolution</h4>
+                    <p>Mediate and help resolve student issues and disputes</p>
+                </div>
+
+                <div class="initiative-card">
+                    <div class="initiative-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Academic Support</h4>
+                    <p>Advocate for improved academic resources and support systems</p>
+                </div>
+            </div>
+
+            <p>This experience has strengthened my leadership skills, understanding of governance structures, and
+                ability to work collaboratively to address complex challenges in educational environments.</p>
+        </section>
+
+        <section id="networking" class="fade-in">
+            <h2>Professional Connections</h2>
+            <p>I've connected with these professionals and organizations to expand my knowledge and stay current in the
+                ICT field:</p>
+
+            <div class="connection">
+                <div class="connection-avatar">MS</div>
+                <div class="connection-info">
+                    <div class="connection-name">Microsoft Education</div>
+                    <div class="connection-title">Technology Company</div>
+                </div>
+            </div>
+
+            <div class="connection">
+                <div class="connection-avatar">UJ</div>
+                <div class="connection-info">
+                    <div class="connection-name">University of Johannesburg ICT Department</div>
+                    <div class="connection-title">Academic Institution</div>
+                </div>
+            </div>
+
+            <div class="connection">
+                <div class="connection-avatar">JE</div>
+                <div class="connection-info">
+                    <div class="connection-name">Dr. James Emanuel</div>
+                    <div class="connection-title">ICT Education Researcher</div>
+                </div>
+            </div>
+
+            <div class="connection">
+                <div class="connection-avatar">TS</div>
+                <div class="connection-info">
+                    <div class="connection-name">TechSavvy Educators</div>
+                    <div class="connection-title">Professional Community</div>
+                </div>
+            </div>
+
+            <div class="connection">
+                <div class="connection-avatar">SA</div>
+                <div class="connection-info">
+                    <div class="connection-name">South African ICT Development Forum</div>
+                    <div class="connection-title">Industry Organization</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content" class="fade-in">
+            <h2>Content Creation</h2>
+            <p>I actively create and share content related to my interests in ICT and education. Here's a sample of my
+                work:</p>
+
+            <div class="content-sample">
+                <h4>Environmental Perception on Environmental Activism Through the Lens of South African Social Media
+                </h4>
+                <p>Currently in progress - July 2025</p>
+                <p>This research focuses on how environmental activism is perceived in marginalized provinces like
+                    Limpopo, and how algorithms on social media platforms affect the visibility and reach of
+                    environmental issues in these communities...</p>
+                <a href="#" class="btn">Unpublished</a>
+            </div>
+
+            <div class="content-sample">
+                <h4>Developing Effective SACE Policies for Preservice Teachers</h4>
+                <p>Published in South African Journal of Education - August 2025</p>
+                <p>Exploring the importance of comprehensive policies that support preservice teachers in their
+                    professional development journey...</p>
+                <a href="#" class="btn">Still in Progress</a>
+            </div>
+
+            <div class="content-sample">
+                <h4>Student Governance: Bridging the Gap Between Administration and Student Body</h4>
+                <p>University of Johannesburg Student Publication - January 2025</p>
+                <p>Examining the role of student parliament in addressing student concerns and fostering a collaborative
+                    campus environment...</p>
+                <a href="https://www.uj.ac.za/about/esg-impact/governance/good-governance/gg6-student-representation-on-university-governing-bodies-of-senate-and-council/"
+                    class="btn" target="_blank">Read Article</a>
+            </div>
+
+            <p>I also maintain a educational technology blog where I share insights, resources, and best practices for
+                integrating technology in classrooms.</p>
+        </section>
+
+        <section id="pln-map" class="fade-in">
+            <h2>My PLN Visualization</h2>
+            <p>This diagram represents my Professional Learning Network and how different components connect to support
+                my professional development:</p>
+
+            <div class="pln-map">
+                <div class="center-node">Me</div>
+                <!-- These nodes would be positioned with JavaScript in a real implementation -->
+                <div class="node" style="top: 50px; left: 200px;"><i class="fab fa-twitter"></i></div>
+                <div class="node" style="top: 150px; left: 350px;"><i class="fas fa-blog"></i></div>
+                <div class="node" style="top: 300px; left: 300px;"><i class="fas fa-users"></i></div>
+                <div class="node" style="top: 300px; left: 100px;"><i class="fas fa-graduation-cap"></i></div>
+                <div class="node" style="top: 150px; left: 50px;"><i class="fas fa-user-friends"></i></div>
+
+                <!-- Lines would be drawn with JavaScript in a real implementation -->
+            </div>
+
+            <p>My PLN includes social media platforms, professional forums, academic conferences, blogs, and personal
+                connections that all contribute to my continuous learning and professional growth in ICT.</p>
+        </section>
+
+        <section id="reflection" class="fade-in">
+            <h2>Reflection on My PLN Experience</h2>
+            <p>Building and engaging with my Professional Learning Network has been transformative for my professional
+                development in ICT. Through this process, I've learned how to strategically connect with experts,
+                organizations, and resources that align with my career goals.</p>
+
+            <h3>Key Learnings</h3>
+            <ul>
+                <li>Digital networking requires both sharing valuable content and engaging meaningfully with others'
+                    contributions</li>
+                <li>Curating diverse perspectives helps develop a more comprehensive understanding of ICT trends</li>
+                <li>Active participation yields far greater benefits than passive consumption of information</li>
+                <li>Consistent engagement helps establish credibility and professional reputation</li>
+                <li>Student governance experience enhances understanding of organizational structures and policy
+                    development</li>
+            </ul>
+
+            <h3>Impact on My ICT Understanding</h3>
+            <p>My PLN has exposed me to practical applications of theoretical concepts, emerging technologies, and
+                diverse approaches to problem-solving. This has significantly deepened my understanding of how ICT can
+                transform education and other sectors.</p>
+
+            <p>My involvement in student parliament has further enriched my perspective, allowing me to understand how
+                technology solutions can address real-world challenges in educational institutions and improve the
+                student experience.</p>
+
+            <p>Moving forward, I plan to continue expanding my network, contributing more original content, and
+                exploring collaborative opportunities with connections I've made through my PLN.</p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Lungisani Vilakazi - Professional Learning Network Portfolio</p>
+            <p>© 2025 | Connect with me:
+                <a href="https://www.linkedin.com/in/lungisani-leon-vilakazi-556a58276/" target="_blank"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/VilakaziLe64475" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/vilakazilungisani/" target="_blank"><i
+                        class="fab fa-instagram"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple implementation for drawing lines between nodes in the PLN map
+        document.addEventListener('DOMContentLoaded', function () {
+            const centerNode = document.querySelector('.center-node');
+            const nodes = document.querySelectorAll('.node');
+            const plnMap = document.querySelector('.pln-map');
+
+            const centerX = centerNode.offsetLeft + centerNode.offsetWidth / 2;
+            const centerY = centerNode.offsetTop + centerNode.offsetHeight / 2;
+
+            nodes.forEach(node => {
+                const nodeX = node.offsetLeft + node.offsetWidth / 2;
+                const nodeY = node.offsetTop + node.offsetHeight / 2;
+
+                const length = Math.sqrt(Math.pow(nodeX - centerX, 2) + Math.pow(nodeY - centerY, 2));
+                const angle = Math.atan2(nodeY - centerY, nodeX - centerX) * 180 / Math.PI;
+
+                const line = document.createElement('div');
+                line.className = 'line';
+                line.style.width = `${length}px`;
+                line.style.top = `${centerY}px`;
+                line.style.left = `${centerX}px`;
+                line.style.transform = `rotate(${angle}deg)`;
+
+                plnMap.appendChild(line);
+            });
+
+            // Back to top button
+            const backToTopButton = document.querySelector('.back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Fade in animation for sections
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const fadeInOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const fadeInObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, fadeInOptions);
+
+            fadeElements.forEach(element => {
+                fadeInObserver.observe(element);
+            });
+
+            // Create particle effect for header
+            const particlesContainer = document.getElementById('particles');
+            const numberOfParticles = 30;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 5;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+
+                particlesContainer.appendChild(particle);
+            }
+
+            // Add interactive functionality to PLN map nodes
+            const plnNodes = document.querySelectorAll('.node');
+            plnNodes.forEach(node => {
+                node.addEventListener('click', function () {
+                    const platform = this.querySelector('i').className;
+                    let platformName = '';
+
+                    if (platform.includes('twitter')) platformName = 'Twitter';
+                    else if (platform.includes('blog')) platformName = 'Blog';
+                    else if (platform.includes('users')) platformName = 'Professional Communities';
+                    else if (platform.includes('graduation-cap')) platformName = 'Academic Networks';
+                    else if (platform.includes('user-friends')) platformName = 'Personal Connections';
+
+                    alert(`This node represents my ${platformName} connections. Click on the ${platformName} section to learn more about my engagement strategy.`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
